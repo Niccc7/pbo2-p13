@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Toko Sembako Jaya</title>
+  <link h ref="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+
+<body>
+  <div class="login-container">
+    <div class="login-header">
+      <h2>Toko Sembako Jaya</h2>
+      <p>Silakan masuk ke akun Anda</p>
+    </div>
+
+    <!-- Menampilkan error login jika ada -->
+    <div th:if="${error}" class="error-message">
+      <span th:text="${error}"></span>
+    </div>
+
+    <form action="/login" method="post">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" class="form-control" placeholder="Masukkan username" required
+          autocomplete="username" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" class="form-control" placeholder="Masukkan password"
+          required autocomplete="current-password" />
+      </div>
+
+      <button type="submit" class="btn-submit">Login</button>
+    </form>
+  </div>
+</body>
+
+</html>

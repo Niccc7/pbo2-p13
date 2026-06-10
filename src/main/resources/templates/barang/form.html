@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Barang - Toko Sembako Jaya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-wrapper">
+        <nav class="navbar">
+            <a href="/dashboard" class="navbar-brand">Toko Sembako Jaya</a>
+            <div class="navbar-nav">
+                <a href="/barang" class="nav-link">Kembali</a>
+                <a href="/logout" class="nav-link btn-logout" onclick="confirmLogout(event, this.href)">Logout</a>
+            </div>
+        </nav>
+
+        <main class="dashboard-content">
+            <div class="card form-card">
+                <div class="welcome-section">
+                    <h2 th:text="${mode == 'tambah'} ? 'Tambah Barang' : 'Edit Barang'"></h2>
+                    <p>Silakan isi detail barang di bawah ini.</p>
+                </div>
+
+                <form th:action="${mode == 'tambah'} ? @{/barang/simpan} : @{/barang/update}" th:object="${barang}" method="post">
+                    <input type="hidden" th:if="${mode == 'edit'}" th:field="*{id}">
+                    <div class="form-group">
+                        <label>Kode Barang</label>
+                        <input type="text" class="form-control" th:field="*{kodeBarang}" th:readonly="${mode == 'edit'}" placeholder="Masukkan kode barang" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nama Barang</label>
+                        <input type="text" class="form-control" th:field="*{namaBarang}" placeholder="Masukkan nama barang" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Kategori</label>
+                        <input type="text" class="form-control" th:field="*{kategori}" placeholder="Masukkan kategori" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Harga</label>
+                        <input type="number" class="form-control" th:field="*{harga}" placeholder="Masukkan harga" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Stok</label>
+                        <input type="number" class="form-control" th:field="*{stok}" placeholder="Masukkan jumlah stok" required>
+                    </div>
+
+                    <div class="action-buttons" style="margin-top: 2rem;">
+                        <button type="submit" class="btn btn-primary" style="flex: 1;">Simpan</button>
+                        <a href="/barang" class="btn btn-secondary">Batal</a>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>
